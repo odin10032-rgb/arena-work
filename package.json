@@ -1,0 +1,24 @@
+{
+  "name": "cyberlearn",
+  "version": "1.0.0",
+  "description": "Application Linux d'apprentissage de la cybersécurité : terminal intégré (PTY), détection/installation de logiciels, parcours en modules/chapitres/leçons/étapes.",
+  "main": "main.js",
+  "author": "Arena Agent",
+  "license": "MIT",
+  "scripts": {
+    "copy-vendor": "node scripts/copy-vendor.js",
+    "rebuild-pty": "npm rebuild node-pty --runtime=electron --target=30.0.0 --dist-url=https://www.electronjs.org/headers",
+    "start": "electron .",
+    "test": "node test/run-tests.js"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0"
+  },
+  "optionalDependencies": {
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "electron": "30.0.0"
+  }
+}
