@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberLearn — Apprendre la cybersécurité sous Linux</title>
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ======================= Barre supérieure ======================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🛡️</div>
+        <div>
+          <div class="brand-name">CyberLearn</div>
+          <div class="brand-sub">Cybersécurité sous Linux — parcours complet</div>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="sys-badge" id="sysInfo" title="Informations système détectées">Chargement système…</div>
+        <div class="xp-box" title="Progression globale">
+          <div class="xp-row"><span>⭐ <strong id="xpVal">0 XP</strong></span><span id="progressPct">0 %</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnSoftwares" title="Gérer les logiciels requis par les leçons">
+          📦 Logiciels <span class="badge badge-warn" id="softMissingBadge" hidden>0</span>
+        </button>
+        <button class="btn btn-ghost" id="btnTerminalToggle" title="Afficher/masquer le terminal">⌨ Terminal</button>
+        <button class="btn btn-danger-ghost" id="btnReset" title="Réinitialiser la progression">↺ Réinitialiser</button>
+      </div>
+    </header>
+
+    <!-- ======================= Zone principale ======================= -->
+    <div class="main-row">
+      <aside class="sidebar">
+        <input type="search" id="search" class="search" placeholder="🔎 Rechercher une leçon…" />
+        <nav id="tree" class="tree" aria-label="Parcours"></nav>
+        <div class="sidebar-foot">
+          <p>⚖️ <strong>Cadre légal :</strong> manipulations offensives uniquement sur ton lab local (127.0.0.1 / ~/CyberLab) ou avec mandat écrit.</p>
+        </div>
+      </aside>
+
+      <main class="content" id="content">
+        <div class="loading">Chargement du parcours…</div>
+      </main>
+    </div>
+
+    <!-- ======================= Terminal ======================= -->
+    <section class="terminal-panel" id="termPanel">
+      <div class="terminal-head">
+        <span>⌨️ Terminal intégré — vrai shell de ta machine (sudo te demandera ton mot de passe ici, jamais à l'application)</span>
+        <div class="terminal-actions">
+          <button class="btn btn-mini" id="btnTermClear">Effacer</button>
+          <button class="btn btn-mini" id="btnTermRestart">Redémarrer le shell</button>
+          <button class="btn btn-mini" id="btnTermHide">Masquer</button>
+        </div>
+      </div>
+      <div class="terminal-body" id="termContainer"></div>
+    </section>
+  </div>
+
+  <!-- ======================= Modale logiciels ======================= -->
+  <div class="modal-backdrop" id="softwareModal" hidden>
+    <div class="modal" role="dialog" aria-label="Gestionnaire de logiciels">
+      <div class="modal-head">
+        <h2>📦 Logiciels du parcours</h2>
+        <button class="btn btn-mini" id="btnCloseSoftwares">✕ Fermer</button>
+      </div>
+      <p class="modal-desc">
+        Détection automatique (paquet Debian/Ubuntu ou binaire dans le PATH).
+        L'installation demande les droits administrateur (<code>pkexec</code> graphique si disponible,
+        sinon la commande <code>sudo apt</code> est envoyée dans le terminal intégré — ton mot de passe ne transite jamais par l'application).
+      </p>
+      <div class="modal-actions">
+        <button class="btn" id="btnRescan">🔄 Rescanner</button>
+        <button class="btn btn-primary" id="btnInstallSelected">⬇ Installer la sélection</button>
+        <span id="scanStatus" class="muted"></span>
+      </div>
+      <div id="softwareGrid" class="software-grid"></div>
+      <details class="install-details" id="installDetails" hidden>
+        <summary>Journal d'installation</summary>
+        <pre id="installLog" class="install-log"></pre>
+        <div class="install-foot">
+          <button class="btn btn-primary" id="btnInstallViaTerminal" hidden>Lancer dans le terminal (sudo)</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Bibliothèques (terminal) -->
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <!-- Données du parcours -->
+  <script src="../lib/software.js"></script>
+  <script src="../lib/curriculum-a.js"></script>
+  <script src="../lib/curriculum-b.js"></script>
+  <script src="../lib/curriculum-c.js"></script>
+  <script src="../lib/curriculum.js"></script>
+  <!-- Application -->
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
