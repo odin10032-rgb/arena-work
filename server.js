@@ -70,9 +70,18 @@ function readBody(req) {
 }
 
 function serveStatic(res, urlPath) {
-  // Mapping des routes publiques vers le disque (protégé contre ../)
+  // La page vit dans renderer/ : on redirige la racine vers /renderer/index.html
+  // pour que les chemins relatifs de la page (styles.css, app.js, api.js,
+  // ../lib/…, ../node_modules/…) se résolvent correctement — exactement comme
+  // en mode Electron (file://). Servir la page à "/" casserait ces chemins.
+  if (urlPath === "/" || urlPath === "/index.html") {
+    res.writeHead(302, { Location: "/renderer/index.html" });
+    return res.end();
+  }
   let rel = null;
-  if (urlPath === "/" || urlPath === "/index.html") rel = "renderer/index.html";
+  if (urlPath === "/styles.css") rel = "renderer/styles.css";
+  else if (urlPath === "/app.js") rel = "renderer/app.js";
+  else if (urlPath === "/api.js") rel = "renderer/api.js";
   else if (urlPath.startsWith("/renderer/")) rel = urlPath.slice(1);
   else if (urlPath.startsWith("/lib/")) rel = urlPath.slice(1);
   else if (urlPath.startsWith("/node_modules/@xterm/")) rel = urlPath.slice(1);
